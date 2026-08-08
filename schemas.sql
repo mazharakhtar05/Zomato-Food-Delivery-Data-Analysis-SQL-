@@ -21,3 +21,36 @@ CREATE TABLE riders
 	rider_name VARCHAR(40),
 	sign_up DATE
 );
+
+CREATE TABLE orders
+(
+	order_id INT PRIMARY KEY,
+	customer_id INT,
+	restaurant_id INT,
+	order_item VARCHAR(30),
+	order_date DATE,
+	order_time TIME,
+	order_status VARCHAR(30),
+	total_amount FLOAT
+);
+
+ALTER TABLE orders
+ADD CONSTRAINT fk_customer
+FOREIGN KEY (customer_id)
+REFERENCES customers(customer_id);
+
+ALTER TABLE orders
+ADD CONSTRAINT fk_restaurant
+FOREIGN KEY (restaurant_id)
+REFERENCES restaurants(restaurant_id);
+
+CREATE TABLE deliveries
+(
+	delivery_id INT PRIMARY KEY,
+	order_id INT,
+	delivery_status VARCHAR(50),
+	delivery_time TIME,
+	rider_id INT,
+	CONSTRAINT fk_orders FOREIGN KEY(order_id) REFERENCES orders(order_id),
+	CONSTRAINT fk_riders FOREIGN KEY(rider_id) REFERENCES riders(rider_id)
+);
