@@ -1,5 +1,11 @@
 -- ZOMATO DATA ANALYSIS USING SQL --
 
+DROP TABLE IF EXISTS deliveries;
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS riders;
+DROP TABLE IF EXISTS restaurants;
+DROP TABLE IF EXISTS customers;
+
 CREATE TABLE customers
 (
 	customer_id INT PRIMARY KEY,
@@ -54,3 +60,5 @@ CREATE TABLE deliveries
 	CONSTRAINT fk_orders FOREIGN KEY(order_id) REFERENCES orders(order_id),
 	CONSTRAINT fk_riders FOREIGN KEY(rider_id) REFERENCES riders(rider_id)
 );
+
+--END OF SCHEMA
