@@ -62,3 +62,5 @@ CREATE TABLE deliveries
 );
 
 --END OF SCHEMA
+
+-- Import order: customers -> restaurants -> riders -> orders -> deliveries
