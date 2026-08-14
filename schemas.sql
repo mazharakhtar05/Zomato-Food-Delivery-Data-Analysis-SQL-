@@ -64,3 +64,18 @@ CREATE TABLE deliveries
 --END OF SCHEMA
 
 -- Import order: customers -> restaurants -> riders -> orders -> deliveries
+
+/*Q1. Top 5 Most Frequently Ordered Dishes
+Write a query to find the top 5 most frequently ordered dishes by customer
+called "Arjun Mehta" in the last 1 year.*/
+
+SELECT
+	c.customer_name,
+	o.order_item as dishes,
+	COUNT(*) as total_orders
+FROM orders as o
+JOIN customers as c
+ON c.customer_id = o.customer_id
+WHERE c.customer_name = 'Arjun Mehta'
+GROUP BY 1, 2
+ORDER BY 3 DESC;
