@@ -97,3 +97,13 @@ WHERE
 GROUP BY 1,2,3
 ORDER BY 1,4 DESC) as t1
 WHERE RANK <= 5;
+
+/*Q2. Popular Time Slots
+Identify the time slots during which the most orders are placed.*/
+
+SELECT
+	EXTRACT(HOUR FROM order_time) AS order_hour,
+	COUNT(order_id) AS order_count
+FROM orders
+GROUP BY order_hour
+ORDER BY order_count DESC;
