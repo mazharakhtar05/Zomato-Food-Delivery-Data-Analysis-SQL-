@@ -121,3 +121,17 @@ SELECT
 FROM orders
 GROUP BY time_slot
 ORDER BY order_count DESC;
+
+/*Q3. Order Value Analysis
+Find the average order value (AOV) per customer who has
+placed more than 5 orders.*/
+
+SELECT
+	c.customer_name,
+	ROUND(AVG(o.total_amount)::NUMERIC, 2) as aov,
+	COUNT(order_id) as total_orders
+FROM orders as o
+JOIN customers as c
+ON c.customer_id = o.customer_id
+GROUP BY 1
+HAVING COUNT(o.order_id) > 5;
