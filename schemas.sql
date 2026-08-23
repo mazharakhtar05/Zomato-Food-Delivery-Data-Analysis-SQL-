@@ -135,3 +135,16 @@ JOIN customers as c
 ON c.customer_id = o.customer_id
 GROUP BY 1
 HAVING COUNT(o.order_id) > 5;
+
+/*Q4. High-Value Customers
+Question: List the customers who have spent more than
+1000 in total on food orders.*/
+
+SELECT
+	c.customer_name,
+	SUM(o.total_amount) as total_spent
+FROM orders as o
+JOIN customers as c
+ON c.customer_id = o.customer_id
+GROUP BY 1
+HAVING SUM(o.total_amount) > 1000;
