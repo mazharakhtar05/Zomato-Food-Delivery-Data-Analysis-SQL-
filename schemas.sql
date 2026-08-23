@@ -142,7 +142,8 @@ Question: List the customers who have spent more than
 
 SELECT
 	c.customer_name,
-	SUM(o.total_amount) as total_spent
+	ROUND(SUM(o.total_amount)::NUMERIC, 2) as total_spent,
+	COUNT(order_id) as total_orders
 FROM orders as o
 JOIN customers as c
 ON c.customer_id = o.customer_id
