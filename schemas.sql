@@ -149,3 +149,18 @@ JOIN customers as c
 ON c.customer_id = o.customer_id
 GROUP BY 1
 HAVING SUM(o.total_amount) > 1000;
+
+/*Q5. Orders Without Delivery
+Question: Write a query to find orders that were placed
+but not delivered.*/
+
+SELECT
+	r.restaurant_name,
+	COUNT(o.order_id) as cnt_not_delivered_orders
+FROM orders as o
+LEFT JOIN restaurants as r
+ON r.restaurant_id = o.restaurant_id
+LEFT JOIN deliveries as d
+ON d.order_id = o.order_id
+WHERE d.delivery_id IS NULL
+GROUP BY 1;
