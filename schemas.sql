@@ -1,72 +1,76 @@
 -- ZOMATO DATA ANALYSIS USING SQL --
 
-DROP TABLE IF EXISTS deliveries;
 DROP TABLE IF EXISTS orders;
-DROP TABLE IF EXISTS riders;
-DROP TABLE IF EXISTS restaurants;
 DROP TABLE IF EXISTS customers;
+DROP TABLE IF EXISTS restaurents;
+DROP TABLE IF EXISTS riders;
+DROP TABLE IF EXISTS deliveries;
 
 CREATE TABLE customers
 (
-	customer_id INT PRIMARY KEY,
+	customer_id INT PRIMARY KEY, 
 	customer_name VARCHAR(30),
 	reg_date DATE
 );
 
-CREATE TABLE restaurants
+CREATE TABLE restaurants 
 (
-	restaurant_id INT PRIMARY KEY,
-	restaurant_name VARCHAR(40),
-	city VARCHAR(10),
-	opening_hours VARCHAR(50)
+restaurant_id INT PRIMARY KEY,	
+restaurant_name VARCHAR(40),	
+city VARCHAR(10),	
+opening_hours VARCHAR(50)
 );
 
-CREATE TABLE riders
-(
-	rider_id INT PRIMARY KEY,
-	rider_name VARCHAR(40),
-	sign_up DATE
-);
+
+
 
 CREATE TABLE orders
 (
-	order_id INT PRIMARY KEY,
-	customer_id INT,
-	restaurant_id INT,
-	order_item VARCHAR(30),
-	order_date DATE,
-	order_time TIME,
-	order_status VARCHAR(30),
-	total_amount FLOAT
+order_id INT PRIMARY KEY,
+customer_id INT, --This is coming from customer table
+restaurant_id INT, --This is coming from restaurant table
+order_item VARCHAR(30),
+order_date DATE,
+order_time TIME,
+order_status VARCHAR(30),
+total_amount FLOAT
 );
 
+--adding fk contraints
 ALTER TABLE orders
 ADD CONSTRAINT fk_customer
 FOREIGN KEY (customer_id)
-REFERENCES customers(customer_id);
+REFERENCES customers(customer_id)
 
+--adding fk contraints
 ALTER TABLE orders
 ADD CONSTRAINT fk_restaurant
 FOREIGN KEY (restaurant_id)
-REFERENCES restaurants(restaurant_id);
+REFERENCES restaurants(restaurant_id)
+
+CREATE TABLE riders
+(
+rider_id INT PRIMARY KEY,
+rider_name VARCHAR(40),
+sign_up DATE
+);
+
 
 CREATE TABLE deliveries
 (
-	delivery_id INT PRIMARY KEY,
-	order_id INT,
-	delivery_status VARCHAR(50),
-	delivery_time TIME,
-	rider_id INT,
-	CONSTRAINT fk_orders FOREIGN KEY(order_id) REFERENCES orders(order_id),
-	CONSTRAINT fk_riders FOREIGN KEY(rider_id) REFERENCES riders(rider_id)
+delivery_id INT PRIMARY KEY,
+order_id INT, --This coming from orders table
+delivery_status VARCHAR(50),
+delivery_time TIME,
+rider_id INT,--This coming from riders table
+CONSTRAINT fk_orders FOREIGN KEY(order_id) REFERENCES orders(order_id),
+CONSTRAINT fk_riders FOREIGN KEY(rider_id) REFERENCES riders(rider_id)
 );
 
 --END OF SCHEMA
 
--- Import order: customers -> restaurants -> riders -> orders -> deliveries
-
 /*Q1. Top 5 Most Frequently Ordered Dishes
-Write a query to find the top 5 most frequently ordered dishes by customer
+Write a query to find the top 5 most frequently ordered dishes by customer 
 called "Arjun Mehta" in the last 1 year.*/
 
 SELECT
@@ -74,35 +78,40 @@ SELECT
     MAX(order_date)
 FROM orders;
 
-SELECT
+SELECT 
 	customer_name,
 	dishes,
 	total_orders
+	
 FROM
-(SELECT
+(SELECT 
 	c.customer_id,
 	c.customer_name,
 	o.order_item as dishes,
 	COUNT(*) as total_orders,
 	DENSE_RANK() OVER(ORDER BY COUNT(*) DESC) as RANK
 FROM orders as o
-JOIN customers as c
+JOIN
+customers as c 
 ON c.customer_id = o.customer_id
-WHERE
+WHERE 
+	
 	o.order_date >= (
-	SELECT MAX(order_date) - INTERVAL '1 Year'
+	SELECT MAX (order_date) - INTERVAL '1 Year' 
 	FROM orders
 	)
-	AND c.customer_name = 'Arjun Mehta'
+	AND
+	c.customer_name = 'Arjun Mehta'
 GROUP BY 1,2,3
 ORDER BY 1,4 DESC) as t1
-WHERE RANK <= 5;
+WHERE RANK <=5
+-- LIMIT 5;
 
 /*Q2. Popular Time Slots
-Identify the time slots during which the most orders are placed,
+Identify the time slots during which the most orders are placed, 
 based on 2-hour intervals.*/
 
-SELECT
+SELECT 
 	CASE
 		WHEN EXTRACT (HOUR FROM order_time) BETWEEN 0 AND 1 THEN '00:00 - 02:00'
 		WHEN EXTRACT (HOUR FROM order_time) BETWEEN 2 AND 3 THEN '02:00 - 04:00'
@@ -123,44 +132,69 @@ GROUP BY time_slot
 ORDER BY order_count DESC;
 
 /*Q3. Order Value Analysis
-Find the average order value (AOV) per customer who has
-placed more than 5 orders.*/
+Find the average order value (AOV) per customer who has 
+placed more than 5 orders.
+Return:
+- customer_name
+- aov (average order value)
+*/
 
 SELECT
+	-- o.customer_id,
 	c.customer_name,
-	ROUND(AVG(o.total_amount)::NUMERIC, 2) as aov,
+	AVG(o.total_amount) as aov,
 	COUNT(order_id) as total_orders
 FROM orders as o
-JOIN customers as c
-ON c.customer_id = o.customer_id
+JOIN 
+customers as c
+ON 
+c.customer_id = o.customer_id
+
 GROUP BY 1
-HAVING COUNT(o.order_id) > 5;
+HAVING COUNT(order_id) > 5
+
 
 /*Q4. High-Value Customers
-Question: List the customers who have spent more than
-1000 in total on food orders.*/
+Question: List the customers who have spent more than 
+1000 in total on food orders.
+
+Return:
+- customer_name
+- customer_id*/
 
 SELECT
+	-- o.customer_id,
 	c.customer_name,
-	ROUND(SUM(o.total_amount)::NUMERIC, 2) as total_spent,
+	SUM(o.total_amount) as total_spent,
 	COUNT(order_id) as total_orders
 FROM orders as o
-JOIN customers as c
-ON c.customer_id = o.customer_id
+JOIN 
+customers as c
+ON 
+c.customer_id = o.customer_id
 GROUP BY 1
-HAVING SUM(o.total_amount) > 1000;
+HAVING SUM(o.total_amount) > 1000
 
 /*Q5. Orders Without Delivery
-Question: Write a query to find orders that were placed
-but not delivered.*/
+Question: Write a query to find orders that were placed 
+but not delivered.
 
-SELECT
+Return:
+- restaurant_name
+- city
+- Number of not delivered orders (order count).*/
+
+SELECT 
 	r.restaurant_name,
-	COUNT(o.order_id) as cnt_not_delivered_orders
+	COUNT(o.order_id) as cnt_not_delivered_orders 
 FROM orders as o
-LEFT JOIN restaurants as r
-ON r.restaurant_id = o.restaurant_id
-LEFT JOIN deliveries as d
-ON d.order_id = o.order_id
+LEFT JOIN 
+restaurants as r
+ON
+r.restaurant_id = o.restaurant_id
+LEFT JOIN
+deliveries as d
+ON
+d.order_id = o.order_id
 WHERE d.delivery_id IS NULL
-GROUP BY 1;
+GROUP BY 1
