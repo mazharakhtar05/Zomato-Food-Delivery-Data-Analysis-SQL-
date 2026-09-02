@@ -9,3 +9,31 @@
 An end-to-end **SQL Data Analysis** project exploring operational efficiency, customer purchasing behavior, and restaurant fulfillment performance for a simulated **Zomato** food delivery ecosystem. Built using **PostgreSQL**, this repository demonstrates relational database modeling, complex analytical querying, window functions, and anomaly detection to solve real-world business problems.
 
 ---
+
+## 📑 Table of Contents
+- [Repository Structure](#-repository-structure)
+- [Database Architecture & ERD](#-database-architecture--erd)
+- [Schema Setup (DDL)](#-schema-setup-ddl)
+- [Business Problems & Analytical Queries](#-business-problems--analytical-queries)
+- [Key SQL Techniques Used](#-key-sql-techniques-used)
+- [Strategic Recommendations](#-strategic-recommendations)
+- [Getting Started](#-getting-started)
+
+---
+
+## 📂 Repository Structure
+
+```text
+zomato-sql-data-analysis/
+├── data/
+│   ├── customers.csv        # Customer profile and registration records
+│   ├── restaurants.csv      # Partner restaurant metadata and operating hours
+│   ├── riders.csv           # Delivery fleet rider profiles and onboarding dates
+│   ├── orders.csv           # Transactional order logs, timestamps, and totals
+│   └── deliveries.csv       # Order fulfillment status and delivery timestamps
+├── sql/
+│   └── schemas.sql          # Database DDL, foreign key constraints, and analytical queries
+└── README.md                # Project documentation and analytical insights
+```
+
+---
