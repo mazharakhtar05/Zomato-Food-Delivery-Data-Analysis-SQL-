@@ -37,3 +37,36 @@ zomato-sql-data-analysis/
 ```
 
 ---
+
+## 🗄️ Database Architecture & ERD
+
+The database follows a normalized **3NF (Third Normal Form)** relational schema designed to maintain referential integrity across customers, restaurants, orders, riders, and deliveries.
+
+```text
++------------------+       +--------------------+       +-------------------+
+|    customers     |       |       orders       |       |    restaurants    |
++------------------+       +--------------------+       +-------------------+
+| PK customer_id   |<---+  | PK order_id        |  +--->| PK restaurant_id  |
+|    customer_name |    +--| FK customer_id     |  |    |    restaurant_name|
+|    reg_date      |       | FK restaurant_id   |--+    |    city           |
++------------------+       |    order_item      |       |    opening_hours  |
+                           |    order_date      |       +-------------------+
+                           |    order_time      |
+                           |    order_status    |       +-------------------+
+                           |    total_amount    |       |      riders       |
+                           +--------------------+       +-------------------+
+                                     ^                  | PK rider_id       |
+                                     |                  |    rider_name     |
+                                     |                  |    sign_up        |
+                           +--------------------+       +-------------------+
+                           |     deliveries     |                 ^
+                           +--------------------+                 |
+                           | PK delivery_id     |                 |
+                           | FK order_id        |-----------------+ (1:N)
+                           |    delivery_status |
+                           |    delivery_time   |
+                           | FK rider_id        |
+                           +--------------------+
+```
+
+---
