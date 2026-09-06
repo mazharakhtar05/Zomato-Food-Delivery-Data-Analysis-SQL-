@@ -125,3 +125,39 @@ CREATE TABLE deliveries (
 ```
 
 ---
+
+## 📊 Business Problems & Analytical Queries
+
+### 1. Customer Preference Analysis: Top 5 Most Ordered Dishes
+**Problem Statement:** Identify the top 5 most frequently ordered dishes by customer **"Arjun Mehta"** over the last 1 year relative to the dataset's maximum order date.
+
+**Methodology:** Uses a dynamic scalar subquery (`MAX(order_date) - INTERVAL '1 Year'`) to establish a dataset-relative rolling window, paired with `DENSE_RANK()` to preserve ties among equally ordered dishes.
+
+```sql
+SELECT 
+    customer_name,
+    dishes,
+    total_orders
+FROM (
+    SELECT 
+        c.customer_id,
+        c.customer_name,
+        o.order_item AS dishes,
+        COUNT(*) AS total_orders,
+        DENSE_RANK() OVER (ORDER BY COUNT(*) DESC) AS rank
+    FROM orders AS o
+    JOIN customers AS c 
+        ON c.customer_id = o.customer_id
+    WHERE 
+        o.order_date >= (
+            SELECT MAX(order_date) - INTERVAL '1 Year' 
+            FROM orders
+        )
+        AND c.customer_name = 'Arjun Mehta'
+    GROUP BY 1, 2, 3
+    ORDER BY 1, 4 DESC
+) AS t1
+WHERE rank <= 5;
+```
+
+---
