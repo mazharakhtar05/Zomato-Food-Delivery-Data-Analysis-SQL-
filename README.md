@@ -190,3 +190,44 @@ ORDER BY order_count DESC;
 ```
 
 ---
+
+### 3. Retention Metrics: Average Order Value (AOV) for Repeat Customers
+**Problem Statement:** Compute the Average Order Value (AOV) for customers who have placed more than 5 orders.
+
+**Methodology:** Joins transactional data with customer profiles, aggregates order counts and average spend, and filters for repeat buyers using the `HAVING` clause.
+
+```sql
+SELECT
+    c.customer_name,
+    ROUND(AVG(o.total_amount)::NUMERIC, 2) AS aov,
+    COUNT(o.order_id) AS total_orders
+FROM orders AS o
+JOIN customers AS c
+    ON c.customer_id = o.customer_id
+GROUP BY 1
+HAVING COUNT(o.order_id) > 5
+ORDER BY aov DESC;
+```
+
+---
+
+### 4. Customer Segmentation: High-Value VIP Customers
+**Problem Statement:** Identify high-value customers whose cumulative lifetime spend exceeds **1,000** currency units.
+
+**Methodology:** Aggregates total revenue (`SUM(total_amount)`) per customer and isolates top-tier spenders via `HAVING SUM(o.total_amount) > 1000`.
+
+```sql
+SELECT
+    c.customer_id,
+    c.customer_name,
+    ROUND(SUM(o.total_amount)::NUMERIC, 2) AS total_spent,
+    COUNT(o.order_id) AS total_orders
+FROM orders AS o
+JOIN customers AS c
+    ON c.customer_id = o.customer_id
+GROUP BY 1, 2
+HAVING SUM(o.total_amount) > 1000
+ORDER BY total_spent DESC;
+```
+
+---
