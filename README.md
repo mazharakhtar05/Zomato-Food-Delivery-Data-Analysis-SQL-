@@ -231,3 +231,25 @@ ORDER BY total_spent DESC;
 ```
 
 ---
+
+### 5. Operational Bottlenecks: Unfulfilled & Undelivered Orders
+**Problem Statement:** Identify restaurants with placed orders that lack a corresponding delivery record, highlighting potential kitchen cancellations or rider dispatch gaps.
+
+**Methodology:** Executes an anti-join pattern (`LEFT JOIN` on `deliveries` combined with `WHERE d.delivery_id IS NULL`) to isolate unfulfilled transactions by restaurant and city.
+
+```sql
+SELECT 
+    r.restaurant_name,
+    r.city,
+    COUNT(o.order_id) AS cnt_not_delivered_orders 
+FROM orders AS o
+LEFT JOIN restaurants AS r
+    ON r.restaurant_id = o.restaurant_id
+LEFT JOIN deliveries AS d
+    ON d.order_id = o.order_id
+WHERE d.delivery_id IS NULL
+GROUP BY 1, 2
+ORDER BY cnt_not_delivered_orders DESC;
+```
+
+---
