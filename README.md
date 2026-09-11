@@ -253,3 +253,15 @@ ORDER BY cnt_not_delivered_orders DESC;
 ```
 
 ---
+
+## 🛠️ Key SQL Techniques Used
+
+| Category | SQL Features & Functions |
+| :--- | :--- |
+| **Database Modeling** | `PRIMARY KEY`, `FOREIGN KEY`, Referential Integrity Constraints |
+| **Window Functions** | `DENSE_RANK() OVER (ORDER BY ...)` for tie-safe ranking |
+| **Joins & Set Operations** | `INNER JOIN`, `LEFT JOIN`, Anti-Join filtering (`IS NULL`) |
+| **Date & Time Manipulation** | `EXTRACT()`, `INTERVAL` arithmetic, dynamic date subqueries |
+| **Aggregations & Filtering** | `GROUP BY`, `HAVING`, `COUNT()`, `SUM()`, `AVG()`, `CASE WHEN` |
+
+---
