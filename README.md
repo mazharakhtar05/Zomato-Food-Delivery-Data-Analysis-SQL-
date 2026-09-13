@@ -265,3 +265,11 @@ ORDER BY cnt_not_delivered_orders DESC;
 | **Aggregations & Filtering** | `GROUP BY`, `HAVING`, `COUNT()`, `SUM()`, `AVG()`, `CASE WHEN` |
 
 ---
+
+## 💡 Strategic Recommendations
+
+1. **Dynamic Fleet Allocation:** Surge rider availability during top-performing 2-hour windows identified in **Query 2** to reduce delivery wait times and prevent unfulfilled orders.
+2. **VIP Loyalty Tiering:** Target high-spending customers (`total_spent > 1000` from **Query 4**) and high-frequency buyers (`total_orders > 5` from **Query 3**) with personalized Zomato Gold perks and dish-specific discounts based on order history (**Query 1**).
+3. **Restaurant SLA Audits:** Conduct operational reviews with restaurants topping the undelivered orders list (**Query 5**) to resolve kitchen bottlenecks or rider handoff delays.
+
+---
