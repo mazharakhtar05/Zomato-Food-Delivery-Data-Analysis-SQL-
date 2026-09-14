@@ -273,3 +273,18 @@ ORDER BY cnt_not_delivered_orders DESC;
 3. **Restaurant SLA Audits:** Conduct operational reviews with restaurants topping the undelivered orders list (**Query 5**) to resolve kitchen bottlenecks or rider handoff delays.
 
 ---
+
+## 🚀 Getting Started
+
+1. **Clone the Repository:**
+   ```bash
+   git clone https://github.com/your-username/zomato-sql-data-analysis.git
+   cd zomato-sql-data-analysis
+   ```
+2. **Initialize the Database:**
+   Open **pgAdmin** or `psql`, create a new database named `zomato_db`, and execute the schema creation block in `schemas.sql`.
+3. **Import Datasets:**
+   Import the CSV files in the following sequence to respect foreign key constraints:
+   `customers.csv` $\rightarrow$ `restaurants.csv` $\rightarrow$ `riders.csv` $\rightarrow$ `orders.csv` $\rightarrow$ `deliveries.csv`.
+4. **Run Analysis:**
+   Execute queries `Q1` through `Q5` to reproduce the analytical findings.
