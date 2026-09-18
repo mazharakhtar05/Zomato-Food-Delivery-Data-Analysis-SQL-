@@ -198,4 +198,6 @@ ON
 d.order_id = o.order_id
 WHERE d.delivery_id IS NULL
 GROUP BY 1
--- Verified PostgreSQL numeric casting and interval compatibility
+-- ==========================================
+-- Upcoming Analytics Queries
+-- ==========================================
